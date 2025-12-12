@@ -40,3 +40,205 @@
 .read-the-docs {
   color: #888;
 }
+body {
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #d7e1ec, #f5f7fa);
+  padding: 30px;
+}
+
+.container {
+  max-width: 480px;
+  margin: auto;
+  background: white;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  transition: 0.3s ease-in-out;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.task-form {
+  display: flex;
+  gap: 10px;
+}
+
+.task-form input {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.task-form input:focus {
+  border-color: #007bff;
+  box-shadow: 0px 0px 4px rgba(0, 123, 255, 0.3);
+}
+
+.task-form button {
+  padding: 12px 18px;
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.task-form button:hover {
+  background: #005fcc;
+}
+
+.filters {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+}
+
+.filters button {
+  flex: 1;
+  margin: 0 5px;
+  padding: 10px;
+  border: none;
+  background: #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.filters button:hover {
+  background: #ccc;
+}
+
+.filters .active {
+  background: #007bff;
+  color: white;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #f3f5f7;
+  padding: 12px 14px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+}
+
+.task-item:hover {
+  transform: translateY(-3px);
+  background: #e9ecf1;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+}
+
+/* Left side: checkbox + text */
+.task-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.task-left span {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.completed {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Right side: buttons always aligned */
+.task-actions {
+  display: flex;
+  gap: 8px;
+  min-width: 140px; /* Fixes alignment issue */
+  justify-content: flex-end;
+}
+
+/* Buttons */
+.task-actions button {
+  padding: 6px 12px;
+  border: none;
+  cursor: pointer;
+  border-radius: 8px;
+  font-size: 13px;
+  color: white;
+  transition: 0.3s ease;
+}
+
+/* Animations */
+.task-actions button:hover {
+  transform: scale(1.08);
+}
+
+/* Individual colors */
+.edit {
+  background: #ff9800;
+}
+.edit:hover {
+  background: #e68600;
+}
+
+.save {
+  background: #4caf50;
+}
+.save:hover {
+  background: #3e8e41;
+}
+
+.delete {
+  background: #e74c3c;
+}
+.delete:hover {
+  background: #c0392b;
+}
+
+
+.edit-input {
+  flex: 1;
+  padding: 6px;
+  border-radius: 6px;
+  border: 1px solid #bbb;
+}
+/* Completed task effects */
+.task-completed {
+  background: #d9fdd3 !important;            /* Soft green background */
+  border-left: 6px solid #43a047;            /* Green left accent */
+  box-shadow: 0 0 12px rgba(76, 175, 80, 0.5); /* Glow effect */
+  transform: scale(1.02);                    /* Slight enlargement */
+  transition: all 0.35s ease-in-out;         /* Smooth animation */
+}
+
+/* Smooth fade + slide animation when checking */
+@keyframes completeAnimation {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+}
+
+.task-completed {
+  animation: completeAnimation 0.35s ease-out;
+}
+
+/* Completed text style without strike */
+.task-completed-text {
+  color: #2e7d32;
+  font-weight: 600;
+}
